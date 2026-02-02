@@ -9,10 +9,10 @@
                  @if(isset($settings['logo']))
                     <img src="{{ Storage::url($settings['logo']) }}" alt="Logo" class="h-10 mb-6 brightness-0 invert">
                 @else
-                    <h3 class="text-2xl font-bold text-white mb-6">MORASHA</h3>
+                    <h3 class="text-2xl font-bold text-white mb-6">{{ $settings['site_title'] ?? 'MORASHA' }}</h3>
                 @endif
                 <p class="text-gray-400 leading-relaxed mb-6">
-                    Mitra terpercaya dalam konstruksi dan telekomunikasi. Kami membangun masa depan dengan kualitas dan integritas.
+                    {{ $settings['site_description'] ?? 'Mitra terpercaya dalam konstruksi dan telekomunikasi. Kami membangun masa depan dengan kualitas dan integritas.' }}
                 </p>
                 <div class="flex space-x-4">
                     @if($footer && $footer->facebook) <a href="{{ $footer->facebook }}" class="text-gray-400 hover:text-white transition-colors"><span class="sr-only">Facebook</span>FB</a> @endif
@@ -60,7 +60,7 @@
         </div>
 
         <div class="border-t border-gray-800 pt-8 text-center text-sm text-gray-500">
-            &copy; {{ date('Y') }} {{ $footer->company_name ?? 'PT. Morasha Inti Shabira' }}. All rights reserved.
+            &copy; {{ date('Y') }} {{ $settings['site_title'] ?? ($footer->company_name ?? 'Company Name') }}. All rights reserved.
         </div>
     </div>
 </footer>
